@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <title>NoCUE Audio — WebHID Configurator for Corsair Headsets</title>
+    <meta
+      name="description"
+      content="100% client-side WebHID configurator for Corsair headsets. Monitor battery, control RGB lighting, sleep timer, and hardware settings straight from your browser without iCUE."
+    />
+    <meta property="og:title" content="NoCUE Audio — WebHID Configurator for Corsair Headsets" />
+    <meta
+      property="og:description"
+      content="100% client-side WebHID configurator for Corsair headsets — live battery telemetry, RGB lighting, sleep timer, profiles & HID inspector without iCUE."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nocue-audio.jaimemartin.dev/" />
+    <meta property="og:image" content="https://nocue-audio.jaimemartin.dev/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NoCUE Audio — WebHID Configurator for Corsair Headsets" />
+    <meta
+      name="twitter:description"
+      content="Control your Corsair headset straight from your browser — live battery, RGB & Mic LED, auto-sleep, profiles, and HID inspector without iCUE."
+    />
+    <meta name="twitter:image" content="https://nocue-audio.jaimemartin.dev/og-preview.png" />
+    <meta name="theme-color" content="#0B0B0D" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#0B0B0D] text-[#F4F4F6] antialiased selection:bg-[#F5E027] selection:text-[#0B0B0D]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

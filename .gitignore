@@ -148,6 +148,9 @@ vite.config.ts.timestamp-*
 # Astro generated types
 .astro/
 
+# Local archived visual renders (kept on PC, excluded from GitHub)
+assets-local/
+
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 
