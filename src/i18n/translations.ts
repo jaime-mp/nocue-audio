@@ -202,6 +202,13 @@ export const TRANSLATIONS = {
       'Open edge://apps (Microsoft Edge) or chrome://apps (Google Chrome), right-click NoCUE Audio, and enable "Start app when you sign in".',
     pwaStartupStep3:
       'Tip: Keep the window minimized while using SW Mode profiles (like Max Battery or Custom RGB), or pin Stealth / Gaming (HW) so settings persist even after closing.',
+    mcpNavLabel: 'MCP',
+    mcpNavTitle: 'MCP Server for AI Agents (Documentation)',
+    mcpCardBadge: 'AI AGENTS · LOCAL MCP',
+    mcpCardTitle: 'Local MCP Server for AI Agents',
+    mcpCardDesc:
+      'Let Claude Desktop, Cursor, Antigravity, or VS Code read live battery telemetry, switch HW/SW profiles, set sleep timers, or flash temporary RGB build alerts over USB HID — completely independent from this web app.',
+    mcpCardCta: 'MCP Docs & Setup',
   },
   es: {
     appName: 'NoCUE Audio',
@@ -405,6 +412,13 @@ export const TRANSLATIONS = {
       'Abre edge://apps (Edge) o chrome://apps (Chrome), haz clic derecho sobre NoCUE Audio y marca "Iniciar la aplicación al iniciar sesión".',
     pwaStartupStep3:
       'Consejo: deja la ventana minimizada si usas perfiles en Modo SW (Máx. Batería o RGB en vivo), o fija Sigilo / Gaming (HW) para no necesitar la ventana abierta.',
+    mcpNavLabel: 'MCP',
+    mcpNavTitle: 'Servidor MCP para Agentes de IA (Documentación)',
+    mcpCardBadge: 'AGENTES IA · MCP LOCAL',
+    mcpCardTitle: 'Servidor MCP local para agentes de IA',
+    mcpCardDesc:
+      'Permite que Claude Desktop, Cursor, Antigravity o VS Code consulten la batería en vivo, cambien perfiles HW/SW, ajusten el auto-apagado o lancen alertas RGB al terminar un build por USB HID — independiente de esta web.',
+    mcpCardCta: 'Documentación MCP',
   },
 } as const;
 

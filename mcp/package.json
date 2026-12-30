@@ -1,0 +1,51 @@
+{
+  "name": "nocue-audio-mcp",
+  "version": "0.1.0",
+  "description": "Local Model Context Protocol (MCP) server for Corsair headsets (Bragi/V2W HID) — let AI agents read battery, switch profiles, set sleep timers, and trigger RGB visual alerts without iCUE.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "nocue-audio-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "corsair",
+    "virtuoso",
+    "headset",
+    "hid",
+    "bragi",
+    "rgb",
+    "icue"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jaime-mp/nocue-audio.git",
+    "directory": "mcp"
+  },
+  "homepage": "https://nocue-audio.jaimemartin.dev",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "node-hid": "^3.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  }
+}

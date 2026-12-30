@@ -49,6 +49,8 @@
   &nbsp;·&nbsp;
   <a href="#compatibility">Compatibility</a>
   &nbsp;·&nbsp;
+  <a href="#mcp-server-for-ai-agents">MCP Server</a>
+  &nbsp;·&nbsp;
   <a href="#contributing--adding-corsair-headsets">Add Your Headset</a>
 </p>
 
@@ -169,9 +171,45 @@ Unplug and replug your dongle or headset once after reloading udev rules.
 
 ---
 
+## MCP Server for AI Agents
+
+NoCUE Audio also ships a standalone local **Model Context Protocol (MCP)** server in [`mcp/`](mcp/README.md) (`nocue-audio-mcp`) so AI assistants (Claude Desktop, Cursor, Antigravity, VS Code Copilot, etc.) can inspect and control your Corsair headset directly over USB HID — completely separate from the static web app.
+
+### Available MCP Tools
+- **`get_headset_status`** — Live battery percentage, voltage (`mV`), charging state, firmware versions, HW/SW mode, brightness, and sleep timer.
+- **`set_profile`** — Apply hardware-persisted presets (`gaming`, `stealth`) or software battery-saver presets (`max_battery`, `night`).
+- **`set_brightness`** — Set firmware-persisted earcup LED brightness (`0–100%`) in Hardware Mode.
+- **`set_sleep_timer`** — Configure or disable hardware auto-sleep timeout (`1–90` min).
+- **`flash_notification_rgb`** — Flash a temporary RGB visual alert on your headset (e.g., when a long build or test suite finishes) and automatically restore your previous brightness and Hardware Mode.
+- **`scan_bragi_properties`** — Strictly read-only Bragi `GET` scanner for community hardware diagnostics.
+
+Each tool call opens the HID handle only for the duration of the command and releases it immediately afterwards so it never blocks the browser WebHID app. Uses native `node-hid` on Windows/macOS/Linux and falls back automatically to a Win32 HID bridge when running inside WSL2.
+
+```json
+{
+  "mcpServers": {
+    "nocue-audio": {
+      "command": "node",
+      "args": ["/absolute/path/to/nocue-audio/mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+See [`mcp/README.md`](mcp/README.md) for full setup instructions, tool parameters, and Linux `udev` rules.
+
+---
+
 ## Architecture
 
 ```text
+mcp/                       # Standalone local MCP server for AI agents (stdio + node-hid / WSL2 bridge)
+├── src/
+│   ├── bragi.ts           # Bragi protocol builders/parsers & strict runtime safety allowlist
+│   ├── transport.ts       # AutoHidTransport (native node-hid + zero-setup WSL2 Win32 fallback)
+│   ├── headset.ts         # Open-operate-close CorsairHeadsetController with HW restore guard
+│   ├── server.ts          # 6 MCP tools with Zod schemas & tool annotations
+│   └── index.ts           # Stdio CLI entrypoint
 src/
 ├── devices/
 │   ├── registry.ts        # Model catalog (Verified vs. Experimental), PIDs, capabilities & WebHID filters

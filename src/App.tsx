@@ -54,6 +54,7 @@ import { SwModeConfirmModal } from './components/SwModeConfirmModal';
 import {
   AlertCircle,
   Download,
+  ExternalLink,
   Github,
   Languages,
   LogOut,
@@ -61,6 +62,7 @@ import {
   Search,
   Shield,
   Sparkles,
+  Terminal,
   Usb,
 } from 'lucide-react';
 
@@ -2008,6 +2010,18 @@ export function App() {
             </button>
 
             <a
+              href="https://github.com/jaime-mp/nocue-audio/tree/main/mcp#readme"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#23232A] bg-[#141418] px-2.5 font-mono text-xs font-semibold text-zinc-300 transition hover:border-[#F5E027]/50 hover:text-[#F5E027]"
+              title={t.mcpNavTitle}
+              aria-label={t.mcpNavTitle}
+            >
+              <Terminal className="h-3.5 w-3.5 text-[#F5E027]" />
+              <span className="hidden sm:inline">{t.mcpNavLabel}</span>
+            </a>
+
+            <a
               href="https://github.com/jaime-mp/nocue-audio"
               target="_blank"
               rel="noopener noreferrer"
@@ -2146,6 +2160,34 @@ export function App() {
             </section>
 
             <CompatibilityTable locale={locale} />
+
+            {/* Local MCP Server Callout */}
+            <section className="rounded-3xl border border-[#23232A] bg-[#141418] p-6 sm:p-7">
+              <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                <div className="max-w-2xl">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#23232A] bg-[#0B0B0D] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#F5E027]">
+                    <Terminal className="h-3 w-3" />
+                    {t.mcpCardBadge}
+                  </span>
+                  <h2 className="mt-2.5 font-display text-lg font-bold tracking-tight text-white">
+                    {t.mcpCardTitle}
+                  </h2>
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+                    {t.mcpCardDesc}
+                  </p>
+                </div>
+
+                <a
+                  href="https://github.com/jaime-mp/nocue-audio/tree/main/mcp#readme"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[#32323D] bg-[#0B0B0D] px-4 py-2.5 text-xs font-semibold text-zinc-100 transition hover:border-[#F5E027]/60 hover:text-[#F5E027]"
+                >
+                  {t.mcpCardCta}
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </section>
           </div>
         ) : (
           /* ── Connected Dashboard ── */
