@@ -26,6 +26,9 @@
   <a href="#safety-guarantees">
     <img src="https://img.shields.io/badge/100%25_Client--Side-Zero_Telemetry-141418?style=flat-square" alt="Zero Telemetry" />
   </a>
+  <a href="https://www.npmjs.com/package/nocue-audio-mcp">
+    <img src="https://img.shields.io/npm/v/nocue-audio-mcp?style=flat-square&logo=npm&label=MCP%20npm&color=CB3837" alt="MCP on npm" />
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-3B82F6?style=flat-square" alt="MIT License" />
   </a>
@@ -189,8 +192,8 @@ Each tool call opens the HID handle only for the duration of the command and rel
 {
   "mcpServers": {
     "nocue-audio": {
-      "command": "node",
-      "args": ["/absolute/path/to/nocue-audio/mcp/dist/index.js"]
+      "command": "npx",
+      "args": ["-y", "nocue-audio-mcp"]
     }
   }
 }

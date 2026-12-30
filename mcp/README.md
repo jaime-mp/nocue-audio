@@ -23,15 +23,29 @@ Local **Model Context Protocol (MCP)** server for Corsair Bragi/V2W headsets —
 
 ## Setup
 
-### Local build (from this repository)
+### Quick Install (`npx` — recommended)
+
+Add `nocue-audio` to your MCP client config (Antigravity, Claude Desktop, Cursor, VS Code, Gemini CLI) — no manual cloning required:
+
+```json
+{
+  "mcpServers": {
+    "nocue-audio": {
+      "command": "npx",
+      "args": ["-y", "nocue-audio-mcp"]
+    }
+  }
+}
+```
+
+### Local build (from source)
 
 ```bash
-cd mcp
+git clone https://github.com/jaime-mp/nocue-audio.git
+cd nocue-audio/mcp
 npm install
 npm run build
 ```
-
-Then add the server to your MCP client config (Antigravity, Claude Desktop, Cursor, VS Code, Gemini CLI):
 
 ```json
 {
@@ -44,10 +58,23 @@ Then add the server to your MCP client config (Antigravity, Claude Desktop, Curs
 }
 ```
 
-> **If published to npm:** you can use `"command": "npx", "args": ["-y", "nocue-audio-mcp"]` with zero manual cloning.
+> **Note:** Close Corsair iCUE before running tools so it does not compete for the same HID interface.
+> **Linux (`udev`):** Grant non-root access to Corsair HID (`VID 1b1c`):
+> ```bash
+> echo 'SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1b1c", MODE="0660", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/99-corsair-nocue.rules
+> sudo udevadm control --reload-rules && sudo udevadm trigger
+> ```
+
+### Verified Hardware
+- **Corsair Virtuoso RGB Wireless:** Active Dongle (`0x0A42`), Standby Dongle (`0x0A4A`), USB Wired (`0x0A41`).
+- Experimental support for other Corsair Bragi headsets (`VID 0x1B1C`, `UsagePage 0xFF42 / Usage 0x0001`).
 
 ### Example Prompts
 - *"How much battery is left on my Corsair headset?"*
 - *"Put my headset in stealth mode so the logos are off and the physical mute button works."*
 - *"Run the test suite and flash my headset green if it passes, or red if it fails."*
 - *"Scan my headset's Bragi properties so I can open a support issue."*
+
+### Related
+- WebHID Configurator (zero install): [nocue-audio.jaimemartin.dev](https://nocue-audio.jaimemartin.dev)
+- Source & Issues: [github.com/jaime-mp/nocue-audio](https://github.com/jaime-mp/nocue-audio)
