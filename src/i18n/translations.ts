@@ -187,6 +187,21 @@ export const TRANSLATIONS = {
     micRecording: 'Recording',
     micPlaying: 'Playing clip...',
     micRecordUnsupported: 'Local audio recording is not supported in this browser.',
+    pinAutoApply: 'Auto-apply on connect',
+    unpinAutoApply: 'Disable auto-apply on connect',
+    autoApplyPinnedToast: 'Auto-apply on connect set to',
+    autoApplyClearedToast: 'Auto-apply on connect disabled',
+    autoAppliedToast: 'Auto-applied startup profile',
+    pwaStartupBtn: 'Run on Startup',
+    pwaStartupTitle: 'Auto-start NoCUE Audio with Windows / macOS / Linux',
+    pwaStartupDesc:
+      'Pin any profile above (click the pin icon) so it applies automatically every time NoCUE Audio opens or your headset wakes up, then enable browser PWA auto-start:',
+    pwaStartupStep1:
+      'Install NoCUE Audio as a PWA using the Install App button in the top bar (or your browser address bar).',
+    pwaStartupStep2:
+      'Open edge://apps (Microsoft Edge) or chrome://apps (Google Chrome), right-click NoCUE Audio, and enable "Start app when you sign in".',
+    pwaStartupStep3:
+      'Tip: Keep the window minimized while using SW Mode profiles (like Max Battery or Custom RGB), or pin Stealth / Gaming (HW) so settings persist even after closing.',
   },
   es: {
     appName: 'NoCUE Audio',
@@ -375,6 +390,21 @@ export const TRANSLATIONS = {
     micRecording: 'Grabando',
     micPlaying: 'Reproduciendo...',
     micRecordUnsupported: 'La grabación local de audio no es compatible con este navegador.',
+    pinAutoApply: 'Auto-aplicar al conectar',
+    unpinAutoApply: 'Quitar auto-aplicación al conectar',
+    autoApplyPinnedToast: 'Perfil de inicio fijado',
+    autoApplyClearedToast: 'Auto-aplicación al conectar desactivada',
+    autoAppliedToast: 'Perfil de inicio aplicado automáticamente',
+    pwaStartupBtn: 'Inicio con PC',
+    pwaStartupTitle: 'Iniciar NoCUE Audio automáticamente con Windows / macOS / Linux',
+    pwaStartupDesc:
+      'Fija cualquier perfil arriba (icono de chincheta) para que se aplique solo al abrir NoCUE Audio o encender tus cascos, y activa el inicio automático de la PWA en tu navegador:',
+    pwaStartupStep1:
+      'Instala NoCUE Audio como app (PWA) con el botón Instalar App de la barra superior (o desde la barra de direcciones).',
+    pwaStartupStep2:
+      'Abre edge://apps (Edge) o chrome://apps (Chrome), haz clic derecho sobre NoCUE Audio y marca "Iniciar la aplicación al iniciar sesión".',
+    pwaStartupStep3:
+      'Consejo: deja la ventana minimizada si usas perfiles en Modo SW (Máx. Batería o RGB en vivo), o fija Sigilo / Gaming (HW) para no necesitar la ventana abierta.',
   },
 } as const;
 

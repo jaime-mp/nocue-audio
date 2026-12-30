@@ -38,6 +38,7 @@ export interface PersistedPreferences {
   notifyOnFull: boolean;
   autoBatterySaver: boolean;
   hideSwModeWarning: boolean;
+  autoApplyProfileId: string | null;
   customProfiles: HeadsetProfile[];
 }
 
@@ -127,8 +128,21 @@ const DEFAULT_PREFS: PersistedPreferences = {
   notifyOnFull: true,
   autoBatterySaver: false,
   hideSwModeWarning: false,
+  autoApplyProfileId: null,
   customProfiles: [],
 };
+
+export function findProfileById(
+  id: string | null,
+  customProfiles: readonly HeadsetProfile[]
+): HeadsetProfile | null {
+  if (!id) return null;
+  return (
+    BUILTIN_PROFILES.find((p) => p.id === id) ??
+    customProfiles.find((p) => p.id === id) ??
+    null
+  );
+}
 
 export function profileRequiresSoftwareMode(profile: HeadsetProfile): boolean {
   if (profile.operatingMode === 'hardware') return false;
@@ -276,6 +290,15 @@ export function loadPreferences(): PersistedPreferences {
       }
     }
 
+    const rawAutoId =
+      typeof parsed.autoApplyProfileId === 'string' &&
+      parsed.autoApplyProfileId.trim().length > 0
+        ? parsed.autoApplyProfileId.trim().slice(0, 64)
+        : null;
+    const autoApplyProfileId = findProfileById(rawAutoId, customProfiles)
+      ? rawAutoId
+      : null;
+
     return {
       locale,
       pollIntervalSec,
@@ -287,6 +310,7 @@ export function loadPreferences(): PersistedPreferences {
           : DEFAULT_PREFS.notifyOnFull,
       autoBatterySaver: Boolean(parsed.autoBatterySaver),
       hideSwModeWarning: Boolean(parsed.hideSwModeWarning),
+      autoApplyProfileId,
       customProfiles,
     };
   } catch {

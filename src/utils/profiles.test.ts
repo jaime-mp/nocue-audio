@@ -3,6 +3,7 @@ import { SerialTaskQueue } from '../protocols/base';
 import {
   BUILTIN_PROFILES,
   estimateRemainingText,
+  findProfileById,
   profileRequiresSoftwareMode,
   safeJsonParse,
   sampleSequenceColor,
@@ -16,6 +17,8 @@ describe('profiles & color utilities', () => {
     expect(profileRequiresSoftwareMode(byId['builtin-stealth'])).toBe(false);
     expect(profileRequiresSoftwareMode(byId['builtin-battery'])).toBe(true);
     expect(profileRequiresSoftwareMode(byId['builtin-night'])).toBe(true);
+    expect(findProfileById('builtin-stealth', [])?.id).toBe('builtin-stealth');
+    expect(findProfileById('nonexistent', [])).toBeNull();
   });
 
   it('sanitizes and clamps corrupted profile JSON safely', () => {

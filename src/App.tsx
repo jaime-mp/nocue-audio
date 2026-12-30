@@ -26,6 +26,7 @@ import {
 import { TRANSLATIONS } from './i18n/translations';
 import {
   DEFAULT_CUSTOM_SEQUENCE,
+  findProfileById,
   hslToRgb,
   loadPreferences,
   MAX_CUSTOM_PROFILES,
@@ -143,6 +144,7 @@ export function App() {
   const notifiedLowRef = useRef(false);
   const notifiedFullRef = useRef(false);
   const autoSaverTriggeredRef = useRef(false);
+  const autoAppliedForOnlineRef = useRef(false);
 
   const clearPendingControlTimers = useCallback(() => {
     if (brightnessDebounceRef.current) {
@@ -304,6 +306,7 @@ export function App() {
       setActiveProfileId(null);
       setPendingSwProfile(null);
       setLiveDisplayColor(null);
+      autoAppliedForOnlineRef.current = false;
     },
     [clearPendingControlTimers]
   );
@@ -1609,7 +1612,7 @@ export function App() {
   }, []);
 
   const executeApplyProfile = useCallback(
-    async (profile: HeadsetProfile) => {
+    async (profile: HeadsetProfile, toastPrefix?: string) => {
       const cur = telemetryRef.current;
       const proto = protocolRef.current;
       if (!cur || !proto) return;
@@ -1618,9 +1621,10 @@ export function App() {
       setActiveProfileId(profile.id);
       const requiresSw = profileRequiresSoftwareMode(profile);
       const isOff = profile.rgbPreset === 'off' || profile.brightness === 0;
+      const prefix = toastPrefix ?? TRANSLATIONS[localeRef.current].profileApplied;
 
       if (!requiresSw) {
-        // Hardware Mode profile (e.g. Gaming, Spectrum): persists sleep + brightness in firmware
+        // Hardware Mode profile (e.g. Gaming, Stealth): persists sleep + brightness in firmware
         // and restores Hardware Mode so the physical mic-mute button works natively!
         setLiveDisplayColor(null);
         setTelemetry((prev) =>
@@ -1648,7 +1652,7 @@ export function App() {
         await proto.setSleepTimer(profile.sleepMinutes);
         await proto.setBrightness(profile.brightness);
         await proto.returnToHardwareMode();
-        showToast(`${TRANSLATIONS[localeRef.current].profileApplied}: ${profile.name}`);
+        showToast(`${prefix}: ${profile.name}`);
         return;
       }
 
@@ -1707,10 +1711,58 @@ export function App() {
           cur.battery.charging
         );
       }
-      // Note: 'breathing', 'spectrum', and 'battery' SW profiles are driven by their respective effects.
-      showToast(`${TRANSLATIONS[localeRef.current].profileApplied}: ${profile.name}`);
+      // Note: 'breathing', 'spectrum', 'dual', 'custom', 'voice', and 'battery' SW profiles are driven by their respective effects.
+      showToast(`${prefix}: ${profile.name}`);
     },
     [clearPendingControlTimers, pushRgbFrame, showToast]
+  );
+
+  // Auto-apply pinned startup profile once whenever a headset connects or wakes up online
+  useEffect(() => {
+    const online = Boolean(telemetry?.connected && telemetry.headsetOnline);
+    if (!online) {
+      autoAppliedForOnlineRef.current = false;
+      return;
+    }
+    if (autoAppliedForOnlineRef.current) return;
+    autoAppliedForOnlineRef.current = true;
+
+    const pinned = findProfileById(
+      prefsRef.current.autoApplyProfileId,
+      prefsRef.current.customProfiles
+    );
+    if (!pinned) return;
+
+    const tCur = TRANSLATIONS[localeRef.current];
+    const displayName =
+      pinned.id === 'builtin-gaming'
+        ? tCur.profileBuiltInGaming
+        : pinned.id === 'builtin-stealth'
+          ? tCur.profileBuiltInStealth
+          : pinned.id === 'builtin-battery'
+            ? tCur.profileBuiltInBattery
+            : pinned.id === 'builtin-night'
+              ? tCur.profileBuiltInNight
+              : pinned.name;
+
+    void executeApplyProfile({ ...pinned, name: displayName }, tCur.autoAppliedToast);
+  }, [telemetry?.connected, telemetry?.headsetOnline, executeApplyProfile]);
+
+  const handleToggleAutoApplyProfile = useCallback(
+    (profile: HeadsetProfile) => {
+      const currentlyPinned = prefsRef.current.autoApplyProfileId === profile.id;
+      setPrefs((p) => ({
+        ...p,
+        autoApplyProfileId: currentlyPinned ? null : profile.id,
+      }));
+      const tCur = TRANSLATIONS[localeRef.current];
+      showToast(
+        currentlyPinned
+          ? tCur.autoApplyClearedToast
+          : `${tCur.autoApplyPinnedToast}: ${profile.name}`
+      );
+    },
+    [showToast]
   );
 
   const handleApplyProfile = useCallback(
@@ -1782,6 +1834,7 @@ export function App() {
   const handleDeleteProfile = useCallback((id: string) => {
     setPrefs((p) => ({
       ...p,
+      autoApplyProfileId: p.autoApplyProfileId === id ? null : p.autoApplyProfileId,
       customProfiles: p.customProfiles.filter((item) => item.id !== id),
     }));
     setActiveProfileId((cur) => (cur === id ? null : cur));
@@ -2098,10 +2151,12 @@ export function App() {
             <ProfilesBar
               customProfiles={prefs.customProfiles}
               activeProfileId={activeProfileId}
+              autoApplyProfileId={prefs.autoApplyProfileId}
               disabled={!telemetry.headsetOnline}
               hideSwModeWarning={prefs.hideSwModeWarning}
               locale={locale}
               onApplyProfile={handleApplyProfile}
+              onToggleAutoApplyProfile={handleToggleAutoApplyProfile}
               onSaveCurrentProfile={handleSaveCurrentProfile}
               onDeleteProfile={handleDeleteProfile}
               onImportProfiles={handleImportProfiles}

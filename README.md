@@ -102,7 +102,7 @@
   - **Stealth (`HW` · 0% · 15m):** Earcup logos completely off in firmware memory while keeping the physical mic-mute button active (zero tab dependency).
   - **Max Battery (`SW` · 0% · 10m):** Shuts off all 3 LED zones including the protected Mic Ring LED.
   - **Night (`SW` · 20% · 15m):** Low warm amber glow with Mic Ring LED off.
-- **Custom Profiles & JSON Backup:** Save unlimited setups (remembering HW/SW mode, colors, speed, and sleep timer) in `localStorage` with validated JSON export/import and a dismissible Software Mode confirmation dialog.
+- **Custom Profiles, Auto-Apply on Connect & JSON Backup:** Pin any profile to auto-apply whenever NoCUE Audio opens or your headset wakes up, save unlimited setups (remembering HW/SW mode, colors, sequence stops, speed, and sleep timer) in `localStorage` with validated JSON export/import, plus an in-app **Run on Startup** PWA guide and a dismissible Software Mode confirmation dialog.
 
 ### Hardware Settings, Audio Check & HID Diagnostics
 - **Firmware Auto-Sleep Timer (`0x0D` / `0x0E`) & Power Saving (`0x0B`):** Written directly to headset firmware, plus one-click **Reset to Defaults**.

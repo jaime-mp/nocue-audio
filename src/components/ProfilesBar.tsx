@@ -9,15 +9,26 @@ import {
   type HeadsetProfile,
 } from '../utils/profiles';
 import { TRANSLATIONS, type Locale } from '../i18n/translations';
-import { BellRing, Bookmark, Download, Plus, Trash2, Upload } from 'lucide-react';
+import {
+  BellRing,
+  Bookmark,
+  Download,
+  Pin,
+  Plus,
+  Rocket,
+  Trash2,
+  Upload,
+} from 'lucide-react';
 
 interface ProfilesBarProps {
   customProfiles: HeadsetProfile[];
   activeProfileId: string | null;
+  autoApplyProfileId: string | null;
   disabled: boolean;
   hideSwModeWarning: boolean;
   locale: Locale;
   onApplyProfile: (profile: HeadsetProfile) => void;
+  onToggleAutoApplyProfile: (profile: HeadsetProfile) => void;
   onSaveCurrentProfile: (name: string) => void;
   onDeleteProfile: (id: string) => void;
   onImportProfiles: (profiles: HeadsetProfile[]) => void;
@@ -28,10 +39,12 @@ interface ProfilesBarProps {
 export const ProfilesBar = memo(function ProfilesBar({
   customProfiles,
   activeProfileId,
+  autoApplyProfileId,
   disabled,
   hideSwModeWarning,
   locale,
   onApplyProfile,
+  onToggleAutoApplyProfile,
   onSaveCurrentProfile,
   onDeleteProfile,
   onImportProfiles,
@@ -40,6 +53,7 @@ export const ProfilesBar = memo(function ProfilesBar({
 }: ProfilesBarProps) {
   const t = TRANSLATIONS[locale];
   const [adding, setAdding] = useState(false);
+  const [showStartupGuide, setShowStartupGuide] = useState(false);
   const [newName, setNewName] = useState('');
   const fileRef = useRef<HTMLInputElement | null>(null);
 
@@ -131,7 +145,22 @@ export const ProfilesBar = memo(function ProfilesBar({
           </h3>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setShowStartupGuide((v) => !v)}
+            aria-expanded={showStartupGuide}
+            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition ${
+              showStartupGuide || autoApplyProfileId
+                ? 'border-[#F5E027]/40 bg-[#F5E027]/10 text-[#F5E027]'
+                : 'border-[#23232A] bg-[#0B0B0D] text-zinc-400 hover:border-zinc-600 hover:text-white'
+            }`}
+            title={t.pwaStartupTitle}
+          >
+            <Rocket className="h-3 w-3" />
+            <span className="hidden sm:inline">{t.pwaStartupBtn}</span>
+          </button>
+
           {hideSwModeWarning && onResetWarnings && (
             <button
               type="button"
@@ -205,9 +234,27 @@ export const ProfilesBar = memo(function ProfilesBar({
         </form>
       )}
 
+      {showStartupGuide && (
+        <div className="mt-3 rounded-xl border border-[#F5E027]/30 bg-[#0B0B0D]/90 p-3.5 text-xs text-zinc-300">
+          <div className="flex items-center gap-1.5 font-display text-xs font-semibold text-white">
+            <Rocket className="h-3.5 w-3.5 text-[#F5E027]" />
+            {t.pwaStartupTitle}
+          </div>
+          <p className="mt-1.5 text-[11px] leading-relaxed text-zinc-400">
+            {t.pwaStartupDesc}
+          </p>
+          <ol className="mt-2 list-decimal space-y-1 pl-4 text-[11px] leading-relaxed text-zinc-300">
+            <li>{t.pwaStartupStep1}</li>
+            <li>{t.pwaStartupStep2}</li>
+            <li className="text-zinc-400">{t.pwaStartupStep3}</li>
+          </ol>
+        </div>
+      )}
+
       <div className="mt-3 flex flex-wrap gap-2">
         {allProfiles.map((p) => {
           const isActive = activeProfileId === p.id;
+          const isPinned = autoApplyProfileId === p.id;
           const isSw = profileRequiresSoftwareMode(p);
           const displayName = p.builtIn ? builtInLabel(p) : p.name;
           const dotColor =
@@ -229,14 +276,16 @@ export const ProfilesBar = memo(function ProfilesBar({
               className={`group inline-flex items-center rounded-xl border transition ${
                 isActive
                   ? 'border-[#F5E027] bg-[#F5E027]/12'
-                  : 'border-[#23232A] bg-[#0B0B0D]/80 hover:border-zinc-600'
+                  : isPinned
+                    ? 'border-[#F5E027]/40 bg-[#0B0B0D]/90'
+                    : 'border-[#23232A] bg-[#0B0B0D]/80 hover:border-zinc-600'
               }`}
             >
               <button
                 type="button"
                 disabled={disabled}
                 onClick={() => onApplyProfile({ ...p, name: displayName })}
-                className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-zinc-200 disabled:opacity-40"
+                className="flex items-center gap-2 py-1.5 pr-1.5 pl-3 text-xs font-medium text-zinc-200 disabled:opacity-40"
               >
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-white/20"
@@ -255,6 +304,20 @@ export const ProfilesBar = memo(function ProfilesBar({
                 >
                   {isSw ? 'SW' : 'HW'}
                 </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onToggleAutoApplyProfile({ ...p, name: displayName })}
+                className={`px-1.5 py-1.5 transition ${
+                  isPinned
+                    ? 'text-[#F5E027]'
+                    : 'text-zinc-600 hover:text-zinc-300'
+                }`}
+                title={isPinned ? t.unpinAutoApply : t.pinAutoApply}
+                aria-label={`${isPinned ? t.unpinAutoApply : t.pinAutoApply}: ${displayName}`}
+                aria-pressed={isPinned}
+              >
+                <Pin className={`h-3 w-3 ${isPinned ? 'fill-current' : ''}`} />
               </button>
               {!p.builtIn && (
                 <button
