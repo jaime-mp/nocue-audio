@@ -22,7 +22,7 @@ export function updateDynamicTabStatus(
 
   if (!connected || safePercent === null) {
     document.title = DEFAULT_TITLE;
-    setFaviconHref('./favicon.svg');
+    setFaviconHref('./favicon.png');
     return;
   }
 
@@ -59,6 +59,7 @@ function setFaviconHref(href: string): void {
     link.rel = 'icon';
     document.head.appendChild(link);
   }
+  link.type = href.startsWith('data:image/svg+xml') ? 'image/svg+xml' : 'image/png';
   link.href = href;
 }
 
@@ -76,7 +77,7 @@ export function sendBatteryNotification(title: string, body: string): void {
   try {
     new Notification(title, {
       body,
-      icon: './favicon.svg',
+      icon: './icon-192.png',
       tag: 'nocue-battery-alert',
     });
   } catch {

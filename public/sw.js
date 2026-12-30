@@ -1,5 +1,5 @@
 // Minimal network-first Service Worker for PWA installability & offline shell (zero telemetry)
-const CACHE_NAME = 'nocue-audio-v2';
+const CACHE_NAME = 'nocue-audio-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -8,7 +8,9 @@ self.addEventListener('install', (event) => {
       .then((cache) =>
         cache.addAll([
           './',
-          './favicon.svg',
+          './favicon.png',
+          './icon-192.png',
+          './icon-512.png',
           './corsair-sails-mask.png',
           './manifest.webmanifest',
         ])

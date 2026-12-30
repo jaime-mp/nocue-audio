@@ -55,7 +55,6 @@ import {
   AlertCircle,
   Download,
   Github,
-  Headphones,
   Languages,
   LogOut,
   PlugZap,
@@ -1961,9 +1960,13 @@ export function App() {
       <header className="sticky top-0 z-30 border-b border-[#23232A] bg-[#0B0B0D]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F5E027] text-[#0B0B0D] shadow-[0_0_20px_rgba(245,224,39,0.28)]">
-              <Headphones className="h-5 w-5 stroke-[2.3]" />
-            </div>
+            <img
+              src="./icon-192.png"
+              alt="NoCUE Audio"
+              width={40}
+              height={40}
+              className="h-10 w-10 shrink-0 rounded-xl shadow-[0_0_22px_rgba(245,224,39,0.16)]"
+            />
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-display text-base font-bold tracking-tight text-white">
